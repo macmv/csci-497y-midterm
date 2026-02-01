@@ -1,12 +1,16 @@
-int switchPin = A9;
-int greenPin = A7;
+int switchPin = A7;
+int greenPin = A8;
 int redPin = 6;
+int groundPin = A9; // A pin that is always LOW, so it can be used with the switch.
 long startTime = 0;
 
 void setup() {
   pinMode(switchPin, INPUT_PULLUP);
   pinMode(redPin, OUTPUT);
   pinMode(greenPin, OUTPUT);
+  pinMode(groundPin, OUTPUT);
+
+  digitalWrite(groundPin, LOW);
 }
 
 void loop() {
@@ -24,8 +28,8 @@ void loop() {
     if (animation > 1024) {
       animation = 2048 - animation;
     }
-    analogWrite(redPin, map(animation, 1024, 0, 16, 128));
-    analogWrite(greenPin, map(animation, 0, 1024, 4, 32));
+    analogWrite(redPin, map(animation, 1024, 0, 32, 255));
+    analogWrite(greenPin, map(animation, 0, 1024, 16, 128));
   } else {
     analogWrite(redPin, 0);
     analogWrite(greenPin, 0);
